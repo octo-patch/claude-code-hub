@@ -346,7 +346,8 @@ describe("ModelMultiSelect", () => {
         document.querySelectorAll('[data-model-group="available"] [data-slot="command-item"]')
       ).map((element) => element.textContent || "");
       expect(available[0]).toContain("MiniMax-M3.1-Flash");
-      expect(available[1]).toContain("MiniMax-M3");
+      expect(available[1]).toContain("MiniMax-M4");
+      expect(available[2]).toContain("MiniMax-M3");
       expect(available.some((text) => text.includes("MiniMax-M2"))).toBe(false);
       expect(available.some((text) => text.includes("MiniMax-H3"))).toBe(true);
       expect(available.some((text) => text.includes("gpt-5.5"))).toBe(true);
@@ -354,16 +355,16 @@ describe("ModelMultiSelect", () => {
       expect(selected?.textContent).toContain("MiniMax-M2.7");
       expect(selected?.textContent).toContain("my-custom-minimax");
       expect(onChange).not.toHaveBeenCalled();
-      const flash = document.querySelector(
+      const m4 = document.querySelectorAll(
         '[data-model-group="available"] [data-slot="command-item"]'
-      ) as HTMLElement;
+      )[1] as HTMLElement;
       await act(async () => {
-        flash.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        m4.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       });
       expect(onChange).toHaveBeenLastCalledWith([
         "MiniMax-M2.7",
         "my-custom-minimax",
-        "MiniMax-M3.1-Flash",
+        "MiniMax-M4",
       ]);
       unmount();
     }

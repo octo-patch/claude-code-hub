@@ -60,6 +60,11 @@ describe.each(["explicit", "default"] as const)("MiniMax serialized HTTP request
     ["https://api.minimax.io", "claude", "MiniMax-M3"],
     ["https://api.minimaxi.com", "openai-compatible", "MiniMax-M3.1-Flash"],
     ["https://api.minimax.io", "openai-compatible", "MiniMax-M3"],
+    ["https://api.minimax.io", "claude", "MiniMax-M4"],
+    ["https://api.minimaxi.com", "claude", "MiniMax-M4"],
+    ["https://api.minimax.io", "openai-compatible", "MiniMax-M4"],
+    ["https://api.minimaxi.com", "openai-compatible", "MiniMax-M4"],
+    ["https://openrouter.ai/api", "openai-compatible", "minimax/minimax-m4"],
     ["https://openrouter.ai/api", "openai-compatible", "minimax/minimax-m3.1-flash:free"],
     ["https://api.minimax.io", "claude", "MiniMax-M2.7"],
     ["https://gateway.example", "openai-compatible", "saved-custom-alias"],
@@ -67,7 +72,7 @@ describe.each(["explicit", "default"] as const)("MiniMax serialized HTTP request
     "preserves %s / %s / %s at the HTTP boundary",
     async (origin, providerType, model) => {
       const anthropic = providerType === "claude";
-      const flash = model.toLowerCase().includes("m3.1-flash");
+      const alwaysThinking = /m3\.1-flash|m4$/i.test(model);
       const path = anthropic ? "/v1/messages" : "/v1/chat/completions";
       const provider = {
         id: 1,
@@ -82,8 +87,10 @@ describe.each(["explicit", "default"] as const)("MiniMax serialized HTTP request
       const message = {
         model,
         max_tokens: 4096,
-        ...(mode === "explicit" ? { thinking: { type: flash ? "adaptive" : "disabled" } } : {}),
-        ...(flash && mode === "explicit"
+        ...(mode === "explicit"
+          ? { thinking: { type: alwaysThinking ? "adaptive" : "disabled" } }
+          : {}),
+        ...(alwaysThinking && mode === "explicit"
           ? anthropic
             ? { output_config: { effort: "max" } }
             : { reasoning_effort: "max" }

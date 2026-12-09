@@ -3,15 +3,17 @@ const CURRENT_MINIMAX_TEXT_MODELS = new Map([
   ["minimax-m3.1-flash", 0],
   ["minimax/minimax-m3.1-flash:free", 0],
   ["minimax-m3.1-flash-free", 0],
-  ["minimax-m3", 1],
-  ["minimax/minimax-m3", 1],
+  ["minimax-m4", 1],
+  ["minimax/minimax-m4", 1],
+  ["minimax-m3", 2],
+  ["minimax/minimax-m3", 2],
 ]);
 
 // Match published text-model names, leaving custom aliases and media models alone.
 const MINIMAX_TEXT_MODEL =
-  /^(?:minimax\/)?(?:minimax-m\d+(?:\.\d+)?(?:-(?:highspeed|lightning|preview|flash|flash-free))?(?::free)?|minimax-text-01|abab\d+(?:\.\d+)?-chat)$/i;
+  /^(?:minimax\/)?(?:minimax-m\d+(?:\.\d+)?(?:-(?:highspeed|lightning|preview|flash|flash-free))?(?::free)?|minimax-text-01|abab\d+(?:\.\d+)?[sg]?-chat)$/i;
 
-export const MINIMAX_TEXT_DEFAULTS = ["MiniMax-M3.1-Flash", "MiniMax-M3"] as const;
+export const MINIMAX_TEXT_DEFAULTS = ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"] as const;
 
 export function isDirectMinimaxUrl(value: string | undefined): boolean {
   try {
@@ -26,8 +28,8 @@ export function isDirectMinimaxUrl(value: string | undefined): boolean {
 
 export function compareMinimaxModelPriority(left: string, right: string): number {
   return (
-    (CURRENT_MINIMAX_TEXT_MODELS.get(left.toLowerCase()) ?? 2) -
-    (CURRENT_MINIMAX_TEXT_MODELS.get(right.toLowerCase()) ?? 2)
+    (CURRENT_MINIMAX_TEXT_MODELS.get(left.toLowerCase()) ?? 3) -
+    (CURRENT_MINIMAX_TEXT_MODELS.get(right.toLowerCase()) ?? 3)
   );
 }
 

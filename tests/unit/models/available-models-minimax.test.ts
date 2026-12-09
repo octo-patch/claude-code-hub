@@ -30,6 +30,7 @@ describe("MiniMax /v1/models discovery", () => {
     mocks.request.mockReset();
     const names = [
       "MiniMax-M2.7",
+      "MiniMax-M4",
       "MiniMax-M3",
       "MiniMax-M3.1-Flash",
       "MiniMax-H3",
@@ -67,7 +68,7 @@ describe("MiniMax /v1/models discovery", () => {
     } as unknown as Context);
     expect(response.status).toBe(200);
     const ids = (await response.json()).data.map((item: { id: string }) => item.id);
-    expect(ids.slice(0, 2)).toEqual(["MiniMax-M3.1-Flash", "MiniMax-M3"]);
+    expect(ids.slice(0, 3)).toEqual(["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"]);
     expect(ids.includes("MiniMax-M2.7")).toBe(saved);
     expect(ids).toContain("MiniMax-H3");
     expect(ids).toContain("custom-alias");
