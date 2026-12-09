@@ -182,14 +182,15 @@ export function ModelMultiSelect({
       merged.push(model);
     }
 
-    // 关键：保留已选但不在当前列表里的 exact 规则，这样用户仍然可以取消它们。
+    // Hidden recommendations may still be selected. Keep their catalog vendor for filtering.
+    const catalogByKey = new Map(availableModels.map((model) => [model.key, model]));
     for (const model of selectedModels) {
-      const option = buildVirtualOption(model);
-      if (seen.has(option.key)) {
+      const key = getModelKey(model);
+      if (seen.has(key)) {
         continue;
       }
-      seen.add(option.key);
-      merged.push(option);
+      seen.add(key);
+      merged.push(catalogByKey.get(key) ?? buildVirtualOption(model));
     }
 
     return merged;

@@ -370,6 +370,56 @@ describe("ModelMultiSelect", () => {
     }
   );
 
+  test.each([
+    { vendor: "minimax", litellmProvider: "other" },
+    { vendor: null, litellmProvider: "minimax" },
+  ])("keeps a selected legacy model in its catalog vendor filter (%o)", async (group) => {
+    const onChange = vi.fn();
+    modelPricesActionMocks.getAvailableModelCatalog.mockResolvedValueOnce([
+      { modelName: "MiniMax-M2.7", ...group, updatedAt: "" },
+      { modelName: "MiniMax-M2.5", ...group, updatedAt: "" },
+      { modelName: "MiniMax-M4", ...group, updatedAt: "" },
+      { modelName: "other-model", litellmProvider: "other", updatedAt: "" },
+    ]);
+    const { unmount } = render(
+      <NextIntlClientProvider locale="en" messages={loadMessages()} timeZone="UTC">
+        <ModelMultiSelect
+          providerType="openai-compatible"
+          selectedModels={["MiniMax-M2.7", "other-model"]}
+          onChange={onChange}
+        />
+      </NextIntlClientProvider>
+    );
+
+    try {
+      await openPicker();
+      const filter = document.querySelector<HTMLSelectElement>(
+        '[data-testid="provider-filter-select"]'
+      )!;
+      await act(async () => {
+        filter.value = "minimax";
+        filter.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+
+      const selected = document.querySelector<HTMLElement>(
+        '[data-model-group="selected"] [data-slot="command-item"]'
+      );
+      expect(selected?.textContent).toContain("MiniMax-M2.7");
+      const available = document.querySelector('[data-model-group="available"]');
+      expect(available?.textContent).toContain("MiniMax-M4");
+      expect(available?.textContent).not.toContain("MiniMax-M2.5");
+      await act(async () => selected?.click());
+      expect(onChange).toHaveBeenLastCalledWith(["other-model"]);
+
+      await act(async () =>
+        document.querySelector<HTMLElement>("[data-allowed-model-invert]")?.click()
+      );
+      expect(onChange).toHaveBeenLastCalledWith(["other-model", "MiniMax-M4"]);
+    } finally {
+      unmount();
+    }
+  });
+
   test("prefers upstream models when available", async () => {
     const messages = loadMessages();
     providerActionMocks.fetchUpstreamModels.mockResolvedValueOnce({
