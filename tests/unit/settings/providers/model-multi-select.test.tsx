@@ -341,7 +341,12 @@ describe("ModelMultiSelect", () => {
     unmount();
   });
 
-  test.each(["https://api.minimax.io/anthropic", "https://api.minimaxi.com/v1"])(
+  test.each([
+    "https://api.minimax.io/anthropic",
+    "https://api.minimaxi.com/v1",
+    "https://api.minimax.cn/v1",
+    "https://api.minimax.cn/anthropic",
+  ])(
     "offers Flash first at %s while retaining saved legacy and custom selections",
     async (providerUrl) => {
       const onChange = vi.fn();

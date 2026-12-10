@@ -16,34 +16,13 @@ function expectBuiltUrl(baseUrl: string, requestPath: string, expectedUrl: strin
 }
 
 describe("buildProxyUrl", () => {
-  test("preserves regional MiniMax protocol base paths", () => {
-    const cases = [
-      {
-        baseUrl: "https://api.minimax.io/v1",
-        requestPath: "/v1/chat/completions",
-        expectedUrl: "https://api.minimax.io/v1/chat/completions",
-      },
-      {
-        baseUrl: "https://api.minimaxi.com/v1",
-        requestPath: "/v1/chat/completions",
-        expectedUrl: "https://api.minimaxi.com/v1/chat/completions",
-      },
-      {
-        baseUrl: "https://api.minimax.io/anthropic",
-        requestPath: "/v1/messages",
-        expectedUrl: "https://api.minimax.io/anthropic/v1/messages",
-      },
-      {
-        baseUrl: "https://api.minimaxi.com/anthropic",
-        requestPath: "/v1/messages",
-        expectedUrl: "https://api.minimaxi.com/anthropic/v1/messages",
-      },
-    ];
-
-    for (const { baseUrl, requestPath, expectedUrl } of cases) {
-      expectBuiltUrl(baseUrl, requestPath, expectedUrl);
+  test.each(["https://api.minimax.io", "https://api.minimaxi.com", "https://api.minimax.cn"])(
+    "保留 MiniMax 区域端点 %s 的协议路径",
+    (origin) => {
+      expectBuiltUrl(`${origin}/v1`, "/v1/chat/completions", `${origin}/v1/chat/completions`);
+      expectBuiltUrl(`${origin}/anthropic`, "/v1/messages", `${origin}/anthropic/v1/messages`);
     }
-  });
+  );
 
   test("标准拼接：baseUrl 无路径时使用 requestPath + search", () => {
     expectBuiltUrl(

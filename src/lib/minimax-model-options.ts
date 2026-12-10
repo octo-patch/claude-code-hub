@@ -19,7 +19,8 @@ export function isDirectMinimaxUrl(value: string | undefined): boolean {
   try {
     const url = new URL(value ?? "");
     return (
-      url.protocol === "https:" && ["api.minimax.io", "api.minimaxi.com"].includes(url.hostname)
+      url.protocol === "https:" &&
+      ["api.minimax.io", "api.minimax.cn", "api.minimaxi.com"].includes(url.hostname)
     );
   } catch {
     return false;

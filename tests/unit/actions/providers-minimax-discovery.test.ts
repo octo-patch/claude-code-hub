@@ -10,7 +10,7 @@ vi.mock("@/lib/proxy-agent", async (importOriginal) => ({
 }));
 
 describe("provider picker MiniMax discovery", () => {
-  it.each(["https://api.minimax.io", "https://api.minimaxi.com"])(
+  it.each(["https://api.minimax.io", "https://api.minimaxi.com", "https://api.minimax.cn"])(
     "fetches M4 from the versioned OpenAI base at %s",
     async (origin) => {
       vi.mocked(fetchWithDispatcher).mockResolvedValue(

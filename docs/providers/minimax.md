@@ -7,7 +7,9 @@ Claude Code Hub routes MiniMax through its existing Anthropic-compatible and Ope
 | Region | OpenAI-compatible base URL | Anthropic-compatible base URL |
 | --- | --- | --- |
 | Global | `https://api.minimax.io/v1` | `https://api.minimax.io/anthropic` |
-| China | `https://api.minimaxi.com/v1` | `https://api.minimaxi.com/anthropic` |
+| China | `https://api.minimax.cn/v1` | `https://api.minimax.cn/anthropic` |
+
+Existing China entries using `api.minimaxi.com` remain supported.
 
 Use the URLs exactly as shown. The OpenAI-compatible URL includes `/v1`. The Anthropic-compatible URL ends at `/anthropic`; Claude Code Hub appends the incoming `/v1/messages` path. Do not mix the two protocols. Keep your API key in the provider secret field.
 
@@ -70,4 +72,5 @@ Use the model-pricing settings and current provider prices for billing. Gateway 
 - [Anthropic API compatibility and thinking controls](https://platform.minimax.io/docs/api-reference/text-anthropic-api)
 - [OpenAI API compatibility and thinking controls](https://platform.minimax.io/docs/api-reference/text-openai-api)
 - [Current pricing](https://platform.minimax.io/docs/pricing/overview)
-- [China API overview](https://platform.minimaxi.com/docs/api-reference/api-overview)
+- [China OpenAI SDK base URL](https://platform.minimax.cn/docs/api-reference/text-openai-api)
+- [China Anthropic SDK base URL](https://platform.minimax.cn/docs/api-reference/text-anthropic-api)

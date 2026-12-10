@@ -59,6 +59,9 @@ describe("MiniMax discovery options", () => {
   it.each([
     ["https://api.minimax.io/anthropic", true],
     ["https://api.minimaxi.com/v1", true],
+    ["https://api.minimax.cn/v1", true],
+    ["https://api.minimax.cn.example.com/v1", false],
+    ["http://api.minimax.cn/v1", false],
     ["https://api.minimax.io.example.com/v1", false],
     ["https://openrouter.ai/api/v1", false],
     ["not-a-url", false],

@@ -62,6 +62,8 @@ describe.each(["explicit", "default"] as const)("MiniMax serialized HTTP request
     ["https://api.minimax.io", "openai-compatible", "MiniMax-M3"],
     ["https://api.minimax.io", "claude", "MiniMax-M4"],
     ["https://api.minimaxi.com", "claude", "MiniMax-M4"],
+    ["https://api.minimax.cn", "claude", "MiniMax-M4"],
+    ["https://api.minimax.cn", "openai-compatible", "MiniMax-M4"],
     ["https://api.minimax.io", "openai-compatible", "MiniMax-M4"],
     ["https://api.minimaxi.com", "openai-compatible", "MiniMax-M4"],
     ["https://openrouter.ai/api", "openai-compatible", "minimax/minimax-m4"],
