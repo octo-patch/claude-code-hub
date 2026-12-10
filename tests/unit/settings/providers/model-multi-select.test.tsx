@@ -233,8 +233,10 @@ describe("ModelMultiSelect", () => {
 
   test("supports all model types when the caller opts into all-type catalog scope", async () => {
     const messages = loadMessages();
+    const onChange = vi.fn();
 
     modelPricesActionMocks.getAvailableModelCatalog.mockResolvedValueOnce([
+      { modelName: "MiniMax-M2.7", litellmProvider: "minimax", updatedAt: "" },
       {
         modelName: "gpt-image-2",
         litellmProvider: "openai",
@@ -258,7 +260,7 @@ describe("ModelMultiSelect", () => {
           providerType="openai-compatible"
           catalogScope="all"
           selectedModels={[]}
-          onChange={vi.fn()}
+          onChange={onChange}
         />
       </NextIntlClientProvider>
     );
@@ -273,6 +275,24 @@ describe("ModelMultiSelect", () => {
       document.querySelectorAll('[data-model-group="available"] [data-slot="command-item"]')
     ).map((element) => element.textContent?.trim() || "");
     expect(items.some((text) => text.includes("gpt-image-2"))).toBe(true);
+
+    const filter = document.querySelector<HTMLSelectElement>(
+      '[data-testid="provider-filter-select"]'
+    )!;
+    await act(async () => {
+      filter.value = "minimax";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await flushTicks(2);
+    const filtered = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '[data-model-group="available"] [data-slot="command-item"]'
+      )
+    );
+    expect(filtered).toHaveLength(1);
+    expect(filtered[0].textContent).toContain("MiniMax-M2.7");
+    await act(async () => filtered[0].click());
+    expect(onChange).toHaveBeenCalledWith(["MiniMax-M2.7"]);
 
     unmount();
   });

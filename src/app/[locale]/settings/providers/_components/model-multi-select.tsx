@@ -174,7 +174,11 @@ export function ModelMultiSelect({
       }
     }
 
-    for (const model of currentMinimaxModelOptions(options, (item) => item.modelName)) {
+    const visibleOptions =
+      catalogScope === "all"
+        ? options
+        : currentMinimaxModelOptions(options, (item) => item.modelName);
+    for (const model of visibleOptions) {
       if (seen.has(model.key)) {
         continue;
       }
